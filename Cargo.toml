@@ -1,0 +1,51 @@
+[package]
+name = "ddp"
+version = "0.1.0"
+edition = "2024"
+authors = ["Mete Balci <metebalci@gmail.com>"]
+license = "Apache-2.0"
+description = "Content-defined deduplication for tar archives"
+repository = "https://github.com/metebalci/ddp"
+
+[dependencies]
+blake3 = "1"
+fastcdc = "3"
+libc = "0.2"
+memmap2 = "0.9"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = true
+
+# Release packaging metadata, consumed by `cargo deb` and
+# `cargo generate-rpm` — see release/release.sh.
+
+[package.metadata.deb]
+maintainer = "Mete Balci <metebalci@gmail.com>"
+copyright = "2026 Mete Balci"
+license-file = ["LICENSE", "0"]
+section = "utils"
+priority = "optional"
+extended-description = """
+ddp turns a .tar archive into a smaller .tar.ddp and back again, byte for
+byte, using FastCDC content-defined chunking and BLAKE3 hashing. Duplicate
+chunks anywhere in the archive become small back-references; it is a
+deduplication stage, not a compressor.
+"""
+assets = [
+    ["target/release/ddp", "usr/bin/", "755"],
+    ["README.md", "usr/share/doc/ddp/README.md", "644"],
+]
+
+[package.metadata.generate-rpm]
+summary = "Content-defined deduplication for tar archives"
+license = "Apache-2.0"
+auto-req = "auto"
+assets = [
+    { source = "target/release/ddp", dest = "/usr/bin/ddp", mode = "755" },
+    { source = "README.md", dest = "/usr/share/doc/ddp/README.md", mode = "644", doc = true },
+    { source = "LICENSE", dest = "/usr/share/licenses/ddp/LICENSE", mode = "644", doc = true },
+]
