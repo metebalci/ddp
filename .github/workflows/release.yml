@@ -15,7 +15,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # release.sh builds the Debian 11 builder image and runs the cargo
       # build + packaging inside it; artifacts land in release-artifacts/.
